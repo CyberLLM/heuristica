@@ -37,6 +37,7 @@ Aktualizacja opisu: 2026-10-24.
 - [Fable 5 i muzykoterapia](https://heuristica.pl/blog/fable-5-muzykoterapia-cyberbron/): eksperyment Marka Staniszewskiego z modelem Fable 5 i aplikacją rekomendującą muzykę.
 - [Krótka historia voice agentów](https://heuristica.pl/blog/krotka-historia-voice-agentow/): od vocodera i rozpoznawania mowy do agentów głosowych czasu rzeczywistego.
 - [Jak robić badania marketingowe z AI](https://heuristica.pl/blog/badania-marketingowe-ai-silicon-sampling/): trzy metody wykorzystania LLM w badaniach i ograniczenia syntetycznych odpowiedzi.
+- [GreenGo – jak zbudować gadającego robota na biurko (cz. 1)](https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/): schemat elektroniki, pinout ESP32-S3, zasilanie i lista części taniego robota biurkowego sterowanego przez LLM z laptopa.
 - [Inspiracje](https://heuristica.pl/inspiracje): książki, webinary, artykuły i autorskie aplikacje AI.
 - [Narzędzia warsztatowe](https://heuristica.pl/narzedzia): Karty Inwencji, Karty Opowieści oraz pozostałe karty rozwojowe i facylitacyjne. Autorstwo i współautorstwo poszczególnych zestawów opisuje strona.
 

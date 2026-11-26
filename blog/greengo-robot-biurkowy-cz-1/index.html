@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GreenGo – jak zbudować gadającego robota na biurko (cz. 1) | Heuristica</title>
+  <meta name="description" content="Pierwsza część historii GreenGo – taniego, gadającego robota biurkowego na ESP32-S3: architektura mózg/ciało, schemat elektroniki, pinout, zasilanie i lista części za ok. 285 zł.">
+  <link rel="canonical" href="https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/">
+  <meta property="og:type" content="article"><meta property="og:title" content="GreenGo – jak zbudować gadającego robota na biurko (cz. 1)"><meta property="og:description" content="Schemat elektroniki i lista części taniego robota biurkowego na ESP32-S3 sterowanego przez LLM z laptopa."><meta property="og:url" content="https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/"><meta property="og:image" content="https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/images/figure-01.jpg">
+  <link rel="stylesheet" href="/style.css?v=geo-2026-10-24">
+  <style>
+    .blog-shell{max-width:900px;margin:0 auto;padding:30px 22px 80px;color:var(--text-primary,#e8e6e1);line-height:1.75}
+    .blog-top{margin:15px 0 44px} .blog-top a,.blog-shell a{color:var(--accent-secondary,#d4a574)}
+    .blog-article h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.16;margin:12px 0 12px}
+    .blog-subtitle{font-size:1.35rem!important;color:var(--text-muted,#a8adb2);margin:0 0 18px!important}
+    .blog-meta{color:var(--text-muted,#a8adb2);margin-bottom:28px}
+    .blog-article h2{font-size:1.7rem;line-height:1.3;margin:2.2em 0 .7em;color:var(--accent-secondary,#d4a574)}
+    .blog-article h3{font-size:1.3rem;line-height:1.35;margin:1.8em 0 .6em}
+    .blog-article p,.blog-article li{font-size:1.08rem}
+    .blog-article p{margin:0 0 1.15em}
+    .blog-article ul{margin:0 0 1.15em;padding-left:1.5em}
+    .blog-article li{margin-bottom:.45em}
+    .blog-article li::marker{color:var(--accent-secondary,#d4a574)}
+    .blog-article figure{margin:28px 0 38px;text-align:center}
+    .blog-article figure img{max-width:100%;height:auto;border-radius:8px}
+    .blog-article figure.narrow img{max-width:480px;width:100%}
+    .blog-article figure.schematic img{background:#fff;padding:6px}
+    .blog-article figcaption{font-size:.92rem;color:var(--text-muted,#a8adb2);margin-top:8px}
+    .blog-article .chain{text-align:center;font-weight:600;padding:14px 18px;border:1px solid var(--border-color,#2d3d4a);border-radius:8px}
+    .blog-article .table-wrap{overflow-x:auto;margin:0 0 1.4em}
+    .blog-article table{border-collapse:collapse;width:100%;max-width:560px;margin:0 auto;font-size:1.02rem}
+    .blog-article th,.blog-article td{border:1px solid var(--border-color,#2d3d4a);padding:8px 14px;text-align:left}
+    .blog-article th{color:var(--accent-secondary,#d4a574)}
+    .blog-article td:last-child{font-family:'JetBrains Mono',Consolas,monospace}
+    .blog-article .tbc{font-style:italic;color:var(--text-muted,#a8adb2)}
+    .blog-related{margin-top:64px;padding-top:24px;border-top:1px solid var(--border-color,#2d3d4a)}
+    .listen-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+    .listen-controls button{font:inherit;padding:10px 15px;border:1px solid var(--accent-secondary,#d4a574);border-radius:6px;background:transparent;color:var(--text-primary,#e8e6e1);cursor:pointer}
+    .listen-controls button:hover,.listen-controls button:focus-visible{background:var(--accent-secondary,#d4a574);color:#17212b;outline:2px solid currentColor;outline-offset:2px}
+    .listen-status{flex-basis:100%;margin:0!important;color:var(--text-muted,#a8adb2);font-size:.95rem!important}
+    @media(max-width:640px){.blog-shell{padding:20px 16px 56px}.blog-article p,.blog-article li{font-size:1rem}}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GreenGo – jak zbudować gadającego robota na biurko (cz. 1)","alternativeHeadline":"Schemat elektroniki i lista części","image":"https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/images/figure-01.jpg","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","name":"Marek Staniszewski","url":"https://heuristica.pl/kim.html"},"publisher":{"@type":"Organization","name":"Heuristica","url":"https://heuristica.pl/"},"mainEntityOfPage":"https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/","inLanguage":"pl"}</script>
+</head>
+<body><main class="blog-shell">
+  <nav class="blog-top" aria-label="Nawigacja"><a href="/">Heuristica</a> / <a href="/blog/">Blog</a></nav>
+  <article class="blog-article"><header><p><a href="/blog/">Blog Heuristica</a></p><h1>GreenGo – jak zbudować gadającego robota na biurko (cz. 1)</h1><p class="blog-subtitle">Schemat elektroniki i lista części</p><p class="blog-meta"><a href="/kim.html">Marek Staniszewski</a> · <time datetime="2026-11-26">26 listopada 2026</time></p></header>
+  <div class="listen-controls" aria-label="Odsłuch artykułu">
+    <button id="speech-start" type="button">▶ Słuchaj artykułu</button>
+    <button id="speech-pause" type="button" hidden>⏸ Wstrzymaj</button>
+    <button id="speech-stop" type="button" hidden>■ Zatrzymaj</button>
+    <p id="speech-status" class="listen-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="blog-content">
+<p>Na pomysł budowy własnego robota wpadłem podczas skręcania zamówionego egzemplarza Reachy Mini. Siedząc nad montażem zestawu śrubek, serw i instrukcją krok po kroku, pomyślałem: <em>„W sumie to jest dosyć prosta konstrukcja. A gdyby więc zaprojektować i zrobić własnego robota, zupełnie od zera?”</em></p>
+<p>W ten sposób narodziła się idea GreenGo – prostego, a tym samym bardzo taniego i dostępnego biurkowego robota, gdzie koszt wszystkich części zamykałby się poniżej 300 zł.</p>
+<figure><img src="images/figure-01.jpg" width="1385" height="1053" alt="Zielony, wydrukowany w 3D prototyp robota GreenGo na biurku, obok szpula filamentu, narzędzia, suwmiarka i płytka stykowa z przewodami połączonymi z ESP32." loading="lazy"></figure>
+<p>W tym odcinku opowiem część tej historii, czyli o elektronice i liście potrzebnych komponentów.</p>
+<h2>Filozofia: mózg osobno, ciało osobno</h2>
+<p>Pierwsza decyzja projektowa okazuje się najważniejsza i właściwie determinuje całą resztę: gdzie powinna zamieszkać „inteligencja” robota?</p>
+<p>W przypadku GreenGo rozdzieliłem architekturę robota na dwie warstwy:</p>
+<ul>
+<li>Ciało = ESP32-S3. Jest to mały mikrokontroler, który robi tylko rzeczy „fizyczne”. Czyli np. porusza serwami, rysuje oczy na ekranie albo zapala diody – kontrolki stanu. Nie ma tu żadnego „myślenia” – robot odbiera po prostu gotowe komendy i posłusznie je wykonuje.</li>
+<li>Mózg = laptop. Program (tzw. daemon) napisany jest vibecodowo w Pythonie. Program ten robi całą ciężką robotę – rozpoznaje zatem głos i mowę rozmówcy, generuje odpowiedzi przy pomocy modelu językowego (LLM), syntezuje głos udzielanej odpowiedzi czy śledzi twarz z kamery.</li>
+</ul>
+<h3>Dlaczego właśnie tak?</h3>
+<p>Wykorzystana płytka ESP32 to mały, tani i popularny mikrokontroler z wbudowanym Wi-Fi oraz Bluetooth, stworzony przez Espressif Systems. Wykorzystywana jest często np. w urządzeniach inteligentnego domu (Smart Home) czy innych projektach elektronicznych DIY. Nie udźwignie ona jednak takich zadań jak rozpoznawanie mowy, generowanie tekstu przez LLM i synteza głosu. I tu pojawia się wykorzystanie zwykłego laptopa.</p>
+<figure class="narrow"><img src="images/figure-02.jpg" width="775" height="810" alt="Płytka ESP32-S3-DevKitC-1 N16R8 osadzona w zielonej płytce rozszerzeń z zaciskami śrubowymi i podłączonymi przewodami." loading="lazy"></figure>
+<p>ESP32 dostaje zatem proste polecenia (format JSON) na zasadzie: „ustaw głowę na +30°”, „pokaż zdziwione oczy” i kontroluje zewnętrzne urządzenia za to odpowiedzialne (wyświetlacz z oczami, serwomechanizmy). To rozdzielenie sprawia również, że elektronika robota staje się dosyć prosta, a cała złożoność siedzi w kodzie, który można szybko zmieniać.</p>
+<h2>Schemat elektroniki z lotu ptaka</h2>
+<p>Tak wygląda przepływ sygnałów w całym robocie:</p>
+<figure class="schematic"><a href="images/figure-03.png"><img src="images/figure-03.png" width="1382" height="1161" alt="Schemat połączeń GreenGo 0.1: ESP32-S3 DevKitC-1 połączony z ekranem TFT ST7789, trzema serwami (głowa, lewa i prawa antenka), trzema diodami LED, szyną zasilania 5 V z kondensatorem 1000 µF, oraz laptop z hubem USB, kartą dźwiękową, kamerą, mikrofonem, wzmacniaczem PAM8403 i głośnikiem." loading="lazy"></a><figcaption>Kliknij, aby otworzyć schemat w pełnej rozdzielczości.</figcaption></figure>
+<p>Sercem jest ESP32-S3-DevKitC-1 N16R8 – wersja z 16 MB pamięci flash i 8 MB PSRAM, Wi-Fi i Bluetooth na pokładzie. Ma ona 44 piny w złączach (z czego część to zasilanie i masa), realnie 24 swobodne GPIO – w GreenGo wykorzystanych jest jedynie 11.</p>
+<h2>Rozpiska pinów (pinout)</h2>
+<p>Poniżej znajduje się kwintesencja całego schematu – które nóżki ESP32 idą gdzie:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Funkcja</th><th scope="col">Pin ESP32-S3</th></tr></thead>
+<tbody>
+<tr><td>Serwo głowy (obrót)</td><td>GPIO5</td></tr>
+<tr><td>Serwo antenki lewej</td><td>GPIO6</td></tr>
+<tr><td>Serwo antenki prawej</td><td>GPIO7</td></tr>
+<tr><td>Ekran – SCK (zegar)</td><td>GPIO12</td></tr>
+<tr><td>Ekran – SDA/MOSI (dane)</td><td>GPIO11</td></tr>
+<tr><td>Ekran – CS</td><td>GPIO10</td></tr>
+<tr><td>Ekran – DC</td><td>GPIO9</td></tr>
+<tr><td>Ekran – RST</td><td>GPIO14</td></tr>
+<tr><td>Dioda LED1 (status)</td><td>GPIO15</td></tr>
+<tr><td>Dioda LED2</td><td>GPIO16</td></tr>
+<tr><td>Dioda LED3</td><td>GPIO17</td></tr>
+</tbody>
+</table></div>
+<p>Ważne jest również, których pinów NIE ruszać na tej płytce: 0, 3, 45, 46 (to piny bootstrap decydujące o starcie), 19/20 (zajęte przez USB), 26–37 (podłączone do flash/PSRAM w wersji N16R8), 43/44 (UART), 48 (wbudowana dioda RGB). Wpięcie się w któryś z nich to kolejne godziny szukania, czemu „nic nie działa”.</p>
+<h2>Zasilanie – element, który wygląda prosto, a może wywrócić całość</h2>
+<p>To była jedna z bolesnych nauk, jakie wyciągnąłem z poprzednich projektów elektroniki DIY: nie zasilaj wszystkiego z jednego źródła byle jak. Zasilanie to bowiem miejsce, gdzie popełnia się zwykle najkosztowniejsze błędy.</p>
+<p>W GreenGo są dwie szyny napięcia:</p>
+<ul>
+<li>3,3 V – zasilanie dla ESP32 i ekranu. Ekran ST7789 zasilamy z pinu 3V3 ESP, nigdy z 5 V (pięć woltów potrafi go uszkodzić).</li>
+<li>5 V – osobne zasilanie dla serw. Serwa SG90 przy ruchu potrafią chwilowo pociągnąć sporo prądu i „szarpnąć” napięciem. Gdyby wisiały na tej samej szynie co ESP, to takie skoki mogłyby resetować mikrokontroler.</li>
+</ul>
+<p>Zasada połączenia mas: masy (minusy) obu szyn łączymy ze sobą – plusów nigdy.</p>
+<p>Serwo „widzi” więc sygnał z ESP tylko wtedy, gdy obie strony mają wspólny punkt odniesienia (masę). Ale ich zasilania (+5 V i +3,3 V) muszą zostać rozdzielone. Dodatkowo na szynie 5 V warto dać kondensator, np. 1000 µF – działa on tutaj jak mały akumulator, który wygładza skoki prądu przy ruchu serw.</p>
+<h3>Skąd te napięcia?</h3>
+<p>Łańcuch zasilania wygląda w ten sposób:</p>
+<p class="chain">Zasilacz 12 V / 3 A → włącznik KCD1-101 → przetwornica XL4015 (5 A) → 5 V</p>
+<p>Przetwornicę XL4015 ustawiamy śrubką potencjometru na ok. 5 V i ograniczamy prąd do 1,5–2,5 A. Z tej szyny 5 V zasilane są serwa i wzmacniacz audio, a ESP32 bierze swoje 3,3 V z własnego stabilizatora na płytce (przez port USB).</p>
+<p>Do samych testów nie trzeba nawet kupować XL4015 – wystarczy ładowarka USB 5 V jako źródło szyny 5 V.</p>
+<h2>Pełna lista części (~285 zł)</h2>
+<p>Oto wszystko, czego potrzebujesz. Ceny orientacyjne (Botland/Allegro, PLN):</p>
+<ul>
+<li>ESP32-S3-DevKitC-1 N16R8 × 1 – 55 zł</li>
+<li>Serwo SG90 × 3 – 45 zł <em>(głowa + 2 antenki)</em></li>
+<li>Wyświetlacz ST7789 2.0" 240×320 × 1 – 25 zł</li>
+<li>Kamera USB z mikrofonem 720p × 1 – 9,90 zł</li>
+<li>Karta dźwiękowa USB (PCM2902) × 1 – 20 zł</li>
+<li>Wzmacniacz PAM8403 + głośnik – 6,49 zł + 8 zł</li>
+<li>Diody LED (3 szt.) + rezystory 220 Ω – 3 zł</li>
+<li>Przetwornica XL4015 5 A + zasilacz 12 V/3 A – 3,89 zł + 20 zł</li>
+<li>Włącznik KCD1-101 + kondensator 1000 µF – ok. 3 zł</li>
+<li>Przewody dupont, goldpiny – 15 zł</li>
+<li>Filament do druku 3D (obudowa) – ok. 15 zł</li>
+</ul>
+<p>Za cały ruch GreenGo odpowiadają trzy serwomechanizmy SG90. Są to popularne, tanie mikroserwa, w których zakres obrotu to 180°. Sterujemy nimi tym samym sygnałem PWM, o którym wspominałem wcześniej. Długość impulsu ustawia tu kąt ramienia. Jedno serwo (GPIO5) obraca głową w zakresie ok. 70°, a dwa kolejne (GPIO6 i GPIO7) poruszają antenkami.</p>
+<figure class="narrow"><img src="images/figure-04.jpg" width="480" height="639" alt="Niebieskie mikroserwo SG90 z trójżyłowym przewodem zakończonym wtyczką, leżące na korkowej podkładce." loading="lazy"></figure>
+<p>SG90 mają na tyle duży moment, żeby nawet z zapasem udźwignąć lekką, drukowaną głowę i antenki.</p>
+<p>Do testów przyda się jeszcze komplet płytek stykowych (duża MB102 + mała, ok. 18 zł) – na nich można sprawdzać i składać całość, zanim cokolwiek będzie lutowane.</p>
+<p>Razem: ok. 250 zł + koszt przesyłek kurierskich – łącznie ok. 285 zł.</p>
+<h2>W następnym odcinku</h2>
+<p>Skoro mamy już schemat i części, to w kolejnej, drugiej części opowiem o tym, w jaki sposób podejść do drukowania modułów obudowy.</p>
+<p class="tbc">c.d.n.</p>
+  </div>
+  </article>
+  <aside class="blog-related"><p>Więcej o pracy Marka Staniszewskiego i ofercie Heuristici:</p><ul><li><a href="/kim.html">Marek Staniszewski — doświadczenie i dorobek</a></li><li><a href="/uslugi.html">Usługi i warsztaty Heuristica</a></li><li><a href="/inspiracje.html">Inspiracje i publikacje</a></li></ul></aside>
+</main>
+<script>
+(() => {
+  const startButton = document.getElementById('speech-start');
+  const pauseButton = document.getElementById('speech-pause');
+  const stopButton = document.getElementById('speech-stop');
+  const status = document.getElementById('speech-status');
+  const content = document.querySelector('.blog-content');
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    startButton.disabled = true;
+    status.textContent = 'Ta przeglądarka nie obsługuje syntezy mowy.';
+    return;
+  }
+  let chunks = [];
+  let position = 0;
+  let session = 0;
+  const synth = window.speechSynthesis;
+  const setControls = (active) => {
+    startButton.hidden = active;
+    pauseButton.hidden = !active;
+    stopButton.hidden = !active;
+  };
+  const speakNext = (currentSession) => {
+    if (currentSession !== session) return;
+    if (position >= chunks.length) {
+      setControls(false);
+      status.textContent = 'Odsłuch zakończony.';
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(chunks[position++]);
+    utterance.lang = 'pl-PL';
+    utterance.rate = 1;
+    const polishVoice = synth.getVoices().find(voice => voice.lang && voice.lang.toLowerCase().startsWith('pl'));
+    if (polishVoice) utterance.voice = polishVoice;
+    utterance.onend = () => speakNext(currentSession);
+    utterance.onerror = (event) => {
+      if (currentSession !== session || event.error === 'canceled' || event.error === 'interrupted') return;
+      speakNext(currentSession);
+    };
+    synth.speak(utterance);
+  };
+  startButton.addEventListener('click', () => {
+    synth.cancel();
+    chunks = Array.from(content.querySelectorAll('h2,h3,p,li,blockquote,tr'))
+      .map(element => element.tagName === 'TR'
+        ? Array.from(element.cells).map(cell => cell.textContent.trim()).join(': ')
+        : element.textContent.trim())
+      .filter(Boolean);
+    position = 0;
+    session += 1;
+    pauseButton.textContent = '⏸ Wstrzymaj';
+    setControls(true);
+    status.textContent = 'Odtwarzanie artykułu.';
+    speakNext(session);
+  });
+  pauseButton.addEventListener('click', () => {
+    if (synth.paused) {
+      synth.resume();
+      pauseButton.textContent = '⏸ Wstrzymaj';
+      status.textContent = 'Odtwarzanie artykułu.';
+    } else {
+      synth.pause();
+      pauseButton.textContent = '▶ Wznów';
+      status.textContent = 'Odsłuch wstrzymany.';
+    }
+  });
+  stopButton.addEventListener('click', () => {
+    session += 1;
+    synth.cancel();
+    position = 0;
+    setControls(false);
+    status.textContent = 'Odsłuch zatrzymany.';
+  });
+})();
+</script>
+</body></html>

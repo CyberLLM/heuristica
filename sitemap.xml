@@ -133,7 +133,8 @@
     <priority>0.7</priority>
   </url>
 
-  <url><loc>https://heuristica.pl/blog/</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heuristica.pl/blog/</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heuristica.pl/blog/greengo-robot-biurkowy-cz-1/</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://heuristica.pl/blog/pulapka-kontynuacji/</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://heuristica.pl/blog/badania-marketingowe-ai-silicon-sampling/</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://heuristica.pl/blog/krotka-historia-voice-agentow/</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

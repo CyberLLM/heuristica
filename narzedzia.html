@@ -18,7 +18,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://heuristica.pl/narzedzia">
   <title>Narzędzia | HEURISTICA</title>
-  <meta name="description" content="Autorskie narzędzia warsztatowe: Karty Inwencji, Karty Opowieści, Karty Transformacji, Vita Inspira, Ko-Kartki, Fakapki, PersonaliTY. Dla trenerów i coachów.">
+  <meta name="description" content="Autorskie narzędzia warsztatowe: Karty Inwencji, Karty Opowieści, Karty Transformacji, Vita Inspira, Ko-Kartki, Fakapki, PersonaliTY, TwinTalky. Dla trenerów i coachów.">
   <link rel="stylesheet" href="style.css?v=geo-2026-10-24">
   <style>
     .tools-list {
@@ -131,6 +131,7 @@
       flex: 1;
     }
     .form-group input,
+    .form-group select,
     .form-group textarea {
       width: 100%;
       padding: 8px 12px;
@@ -142,6 +143,7 @@
       color: #e8e6e1;
     }
     .form-group input:focus,
+    .form-group select:focus,
     .form-group textarea:focus {
       border-color: #d4a574;
       outline: none;
@@ -192,6 +194,48 @@
     .checkbox-row label {
       color: #e8e6e1;
     }
+    .tool-text ol {
+      margin-top: 10px;
+    }
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 8px;
+      font-size: 0.95em;
+    }
+    .price-table th, .price-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #2d3d4a;
+      text-align: left;
+    }
+    .price-table th {
+      color: #d4a574;
+      font-weight: 600;
+    }
+    .price-table td:not(:first-child), .price-table th:not(:first-child) {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .tool-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .tool-gallery img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid #2d3d4a;
+    }
+    .variant-group {
+      display: none;
+    }
+    .variant-group.visible {
+      display: block;
+    }
     @media (max-width: 750px) {
       .tool-content {
         flex-direction: column;
@@ -205,6 +249,9 @@
       .form-row {
         flex-direction: column;
         gap: 8px;
+      }
+      .tool-gallery {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
@@ -232,6 +279,7 @@
     <li><a href="#ko-kartki" onclick="showTool('ko-kartki', 'Ko-Kartki')">KO-KARTKI</a></li>
     <li><a href="#fakapki" onclick="showTool('fakapki', 'Fakapki')">FAKAPKI</a></li>
     <li><a href="#personality" onclick="showTool('personality', 'PersonaliTY')">PERSONALITY</a></li>
+    <li><a href="#twintalky" onclick="showTool('twintalky', 'TwinTalky')">TWINTALKY</a></li>
   </ul>
 
   <section class="related-work">
@@ -425,10 +473,99 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
     </div>
   </div>
 
+  <div class="tool-desc" id="twintalky">
+    <h2>TWINTALKY</h2>
+    <div class="tool-content">
+      <div class="tool-image">
+        <a href="img/twintalky_zestaw.jpg" target="_blank"><img src="img/twintalky_zestaw.jpg" alt="TwinTalky – zestaw: organizer z 30 elementami, pudełko, ulotka instrukcyjna i karta produktu"></a>
+      </div>
+      <div class="tool-text">
+        <p><b>TwinTalky – znajdź swojego „bliźniaka” bez patrzenia</b></p>
+        <p><b>Rodzaj:</b> narzędzie szkoleniowe – gra komunikacyjna (dotykowa)<br>
+        <b>Wielkość grupy:</b> 6–30 osób, także indywidualnie<br>
+        <b>Wersja produktu:</b> fizyczna (druk 3D)</p>
+
+        <p>Wiele nieporozumień w zespołach zaczyna się od zdań w rodzaju: „Wiem, o co ci chodzi…”.</p>
+        <p>TwinTalky pozwala <b>zobaczyć, jak takie nieporozumienia powstają</b> – i przećwiczyć sposoby ich wyjaśniania. Zasada jest taka, że zwykle pary przedmiotów odnajdujemy wzrokiem; tutaj „takie samo” rozpoznać musimy <b>samym dotykiem i opisem, ale bez patrzenia</b>.</p>
+        <p>Zestaw składa się z 30 organicznych elementów – 15 bliźniaczych par. Różnią się one nie tylko obrysem, ale i wyczuwalną pod palcami fakturą: wypukłymi kropkami i paskami, zagłębieniami oraz otworami na wylot. Liczą się więc kształt, otwory i faktura – dlatego uczestnicy przede wszystkim muszą <b>uzgodnić wspólny język opisu</b>.</p>
+        <p><b>TwinTalky</b> to pozornie prosta gra o głębokim działaniu. Gdy wyłączasz wzrok, uwaga schodzi do dłoni, oddech zwalnia, a grupa wchodzi w stan skupienia, który trudno osiągnąć inaczej. TwinTalky wyrównuje też szanse – przy zasłoniętych oczach każdy zaczyna z tego samego punktu.</p>
+
+        <b>Czego uczy TwinTalky?</b>
+        <ul>
+          <li><b>precyzji wypowiedzi</b> – opisywania cech tak, aby ograniczać niejednoznaczność,</li>
+          <li><b>słuchania i zadawania pytań</b> – sprawdzania założeń, zanim uznamy je za wspólnie podzielane,</li>
+          <li><b>uzgadniania definicji</b> – budowania wspólnego języka w zespole,</li>
+          <li><b>świadomości własnych kryteriów</b> – że inni mogą inaczej rozpoznawać i porządkować cechy,</li>
+          <li><b>przekazywania informacji</b> – wychwytywania zmian w opisie wędrującym między osobami.</li>
+        </ul>
+        <p>Poza salą szkoleniową gra sprawdzi się także jako rozgrzewka, przełamywanie lodów i element integracji.</p>
+
+        <b>Dla kogo?</b>
+        <p>Dla trenerów, coachów, facylitatorów, menedżerów i nauczycieli, którzy szukają narzędzia działającego <b>przez ciało i rozmowę</b>, a nie tylko przez wzrok. Sprawdzi się w pracy indywidualnej, w parach i w grupach do 30 osób.</p>
+
+        <b>Przykładowe ćwiczenie – „Bliźniaki”</b>
+        <p><b>Cel:</b> precyzyjny opis i sprawdzanie wspólnego rozumienia. <b>Grupa:</b> 6–30 osób, ok. 15–20 min + omówienie.</p>
+        <ol>
+          <li>Rozdaj uczestnikom po jednym żetonie. Nie wolno go pokazywać ani przekazywać – można tylko rozmawiać.</li>
+          <li>Uczestnicy szukają bliźniaka, porównując swoje opisy z opisami zasłyszanymi od innych.</li>
+          <li>Pary zgłaszają dopasowanie.</li>
+          <li>Po wszystkich zgłoszeniach uczestnicy odsłaniają żetony i sprawdzają trafienia.</li>
+        </ol>
+        <p><b>Do omówienia:</b> Jak sprawdzaliście, że opisujecie ten sam wzór? Jaki język opisu w tym pomagał? Co budowało pewność, a jakie założenia prowadziły do błędów? Co doprecyzujecie przy przekazywaniu zadań?</p>
+        <p>W dołączonej ulotce znajdziesz <b>5 gotowych ćwiczeń</b> o rosnącym poziomie: <i>Bliźniaki, Słownik, Sztafeta, Zlecenie</i> oraz <i>Bouba czy kiki?</i> – każde z celem, przebiegiem, wariantami „z opaskami / bez opasek” i pytaniami do omówienia.</p>
+
+        <b>Oparte na badaniach</b>
+        <p>Scenariusze osadzone są w badaniach nad komunikacją – m.in. nad „klątwą wiedzy” (eksperyment z wystukiwaniem melodii), rozpoznawaniem tonu w e-mailach czy efektem <i>bouba/kiki</i>. Ciekawostki te znajdziesz w ulotce i możesz wpleść je w omówienie.</p>
+
+        <b>Co zawiera zestaw?</b>
+        <ul>
+          <li><b>30 elementów (15 par)</b> – organiczne bryły drukowane w technologii 3D,</li>
+          <li><b>ulotka instrukcyjna (28 stron)</b> – wprowadzenie, 5 gotowych ćwiczeń z omówieniami i ciekawostki z badań,</li>
+          <li><b>organizer</b> mieszczący cały komplet,</li>
+          <li><b>karta produktu</b> – klucz wszystkich kształtów 1:1 z legendą faktur,</li>
+          <li><b>opakowanie</b> (banderola + wewnętrzna owijka).</li>
+        </ul>
+        <p><b>Parametry i materiał:</b> elementy o rozmiarze ok. 3–4 cm, grubość 5–6,5 mm; materiał: trwałe tworzywo nadające się do recyklingu. Każda sztuka jest drukowana 3D, więc egzemplarze z różnych zestawów mogą się nieznacznie różnić wymiarem i fakturą – to naturalna cecha druku, a nie wada. Kształty rozpoznaje się dotykiem, więc drobne różnice nie wpływają na grę.</p>
+        <p><b>Uwaga:</b> narzędzie szkoleniowe dla dorosłych. Nie jest zabawką – zawiera małe elementy; przechowuj poza zasięgiem dzieci. Ćwiczenia z opaskami prowadź na siedząco.</p>
+
+        <b>Rozszerz zestaw – opaski (komplet 10 szt.)</b>
+        <p>Komplet opasek na oczy to najprostszy sposób, by z TwinTalky wyciągnąć pełnię – bez pokusy podejrzenia i z pełnym skupieniem na dotyku. Wersja bez opasek jest dostępna dla każdego, kto nie chce lub nie może zasłonić oczu. Dostępne osobno lub w zestawie z grą.</p>
+
+        <table class="price-table">
+          <thead>
+            <tr><th>Produkt</th><th>Cena brutto</th><th>Cena netto (VAT 23%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>TwinTalky (bez opasek)</td><td>350 zł</td><td>284,55 zł</td></tr>
+            <tr><td>Opaski, komplet 10 szt.</td><td>140 zł</td><td>113,82 zł</td></tr>
+            <tr><td>Zestaw TwinTalky + Opaski</td><td>450 zł</td><td>365,85 zł</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tool-gallery">
+      <a href="img/twintalky_z_opaska.jpg" target="_blank"><img src="img/twintalky_z_opaska.jpg" alt="TwinTalky z pudełkiem, organizerem i opaską na oczy" loading="lazy"></a>
+      <a href="img/twintalky_komplet.jpg" target="_blank"><img src="img/twintalky_komplet.jpg" alt="Zestaw TwinTalky + Opaski" loading="lazy"></a>
+      <a href="img/twintalky_opaski.jpg" target="_blank"><img src="img/twintalky_opaski.jpg" alt="Opaski TwinTalky – komplet 10 szt." loading="lazy"></a>
+      <a href="img/twintalky_warsztat_2.jpg" target="_blank"><img src="img/twintalky_warsztat_2.jpg" alt="Ćwiczenie TwinTalky w parze z zasłoniętymi oczami" loading="lazy"></a>
+      <a href="img/twintalky_warsztat_4.jpg" target="_blank"><img src="img/twintalky_warsztat_4.jpg" alt="Ćwiczenie TwinTalky w grupie 4 osób" loading="lazy"></a>
+      <a href="img/twintalky_warsztat_6.jpg" target="_blank"><img src="img/twintalky_warsztat_6.jpg" alt="Ćwiczenie TwinTalky w grupie 6 osób" loading="lazy"></a>
+    </div>
+  </div>
+
   <div class="order-form">
     <h3>Formularz zamówienia - wprowadź dane i liczbę zestawów: <span id="product-name">Karty Inwencji</span></h3>
     <form action="mailto:staniszewski@heuristica.pl" method="post" enctype="text/plain">
       <input type="hidden" id="product-field" name="produkt" value="Karty Inwencji">
+
+      <div class="form-group variant-group" id="twintalky-variant">
+        <select name="wariant" id="twintalky-variant-select" disabled>
+          <option value="TwinTalky (bez opasek) - 350 zł">TwinTalky (bez opasek) – 350 zł</option>
+          <option value="Opaski, komplet 10 szt. - 140 zł">Opaski, komplet 10 szt. – 140 zł</option>
+          <option value="Zestaw TwinTalky + Opaski - 450 zł">Zestaw TwinTalky + Opaski – 450 zł</option>
+        </select>
+      </div>
       
       <div class="form-row">
         <div class="form-group">
@@ -519,6 +656,11 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
       // Zaktualizuj nazwę produktu w formularzu
       document.getElementById('product-name').textContent = productName;
       document.getElementById('product-field').value = productName;
+
+      // Wybór wariantu tylko dla TwinTalky (wyłączone pole nie trafia do formularza)
+      const isTwin = toolId === 'twintalky';
+      document.getElementById('twintalky-variant').classList.toggle('visible', isTwin);
+      document.getElementById('twintalky-variant-select').disabled = !isTwin;
       
       return false;
     }

@@ -216,19 +216,48 @@
       text-align: right;
       white-space: nowrap;
     }
-    .tool-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    /* Fotomozaika: wiersze o równej wysokości; zdjęcia 3:2 nie są przycinane (adnotacja AI zostaje widoczna) */
+    .photo-row {
+      display: flex;
       gap: 12px;
-      margin-top: 32px;
+      margin-bottom: 12px;
     }
-    .tool-gallery img {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
+    .photo-row a {
       display: block;
-      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
       border: 1px solid #2d3d4a;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .photo-row img {
+      display: block;
+      width: 100%;
+      transition: transform 0.4s ease;
+    }
+    .photo-row a:hover img {
+      transform: scale(1.03);
+    }
+    .photo-row .wide { flex: 1.5 1 0; }
+    .photo-row .square { flex: 1 1 0; }
+    .photo-row .stack {
+      flex: 0.5 1 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .photo-row .stack a { flex: 1; }
+    .photo-row .fill img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-hero {
+      margin: 8px 0 28px;
+    }
+    .photo-mosaic {
+      margin-top: 36px;
     }
     .variant-group {
       display: none;
@@ -250,8 +279,12 @@
         flex-direction: column;
         gap: 8px;
       }
-      .tool-gallery {
-        grid-template-columns: repeat(2, 1fr);
+      .photo-row {
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .photo-row .stack {
+        gap: 8px;
       }
     }
   </style>
@@ -475,10 +508,11 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
 
   <div class="tool-desc" id="twintalky">
     <h2>TWINTALKY</h2>
+    <div class="photo-row photo-hero">
+      <a class="square fill" href="img/twintalky_zestaw.jpg" target="_blank"><img src="img/twintalky_zestaw.jpg" alt="TwinTalky – zestaw: organizer z 30 elementami, pudełko, ulotka instrukcyjna i karta produktu"></a>
+      <a class="wide" href="img/twintalky_warsztat_2.jpg" target="_blank"><img src="img/twintalky_warsztat_2.jpg" alt="Ćwiczenie TwinTalky w parze z zasłoniętymi oczami (ilustracja wygenerowana przez AI)"></a>
+    </div>
     <div class="tool-content">
-      <div class="tool-image">
-        <a href="img/twintalky_zestaw.jpg" target="_blank"><img src="img/twintalky_zestaw.jpg" alt="TwinTalky – zestaw: organizer z 30 elementami, pudełko, ulotka instrukcyjna i karta produktu"></a>
-      </div>
       <div class="tool-text">
         <p><b>TwinTalky – znajdź swojego „bliźniaka” bez patrzenia</b></p>
         <p><b>Rodzaj:</b> narzędzie szkoleniowe – gra komunikacyjna (dotykowa)<br>
@@ -544,13 +578,18 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
       </div>
     </div>
 
-    <div class="tool-gallery">
-      <a href="img/twintalky_z_opaska.jpg" target="_blank"><img src="img/twintalky_z_opaska.jpg" alt="TwinTalky z pudełkiem, organizerem i opaską na oczy" loading="lazy"></a>
-      <a href="img/twintalky_komplet.jpg" target="_blank"><img src="img/twintalky_komplet.jpg" alt="Zestaw TwinTalky + Opaski" loading="lazy"></a>
-      <a href="img/twintalky_opaski.jpg" target="_blank"><img src="img/twintalky_opaski.jpg" alt="Opaski TwinTalky – komplet 10 szt." loading="lazy"></a>
-      <a href="img/twintalky_warsztat_2.jpg" target="_blank"><img src="img/twintalky_warsztat_2.jpg" alt="Ćwiczenie TwinTalky w parze z zasłoniętymi oczami (ilustracja wygenerowana przez AI)" loading="lazy"></a>
-      <a href="img/twintalky_warsztat_4.jpg" target="_blank"><img src="img/twintalky_warsztat_4.jpg" alt="Ćwiczenie TwinTalky w grupie 4 osób (ilustracja wygenerowana przez AI)" loading="lazy"></a>
-      <a href="img/twintalky_warsztat_6.jpg" target="_blank"><img src="img/twintalky_warsztat_6.jpg" alt="Ćwiczenie TwinTalky w grupie 6 osób (ilustracja wygenerowana przez AI)" loading="lazy"></a>
+    <div class="photo-mosaic">
+      <div class="photo-row">
+        <a class="wide" href="img/twintalky_warsztat_6.jpg" target="_blank"><img src="img/twintalky_warsztat_6.jpg" alt="Ćwiczenie TwinTalky w grupie 6 osób (ilustracja wygenerowana przez AI)" loading="lazy"></a>
+        <div class="stack">
+          <a class="fill" href="img/twintalky_opaski.jpg" target="_blank"><img src="img/twintalky_opaski.jpg" alt="Opaski TwinTalky – komplet 10 szt." loading="lazy"></a>
+          <a class="fill" href="img/twintalky_z_opaska.jpg" target="_blank"><img src="img/twintalky_z_opaska.jpg" alt="TwinTalky z pudełkiem, organizerem i opaską na oczy" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="photo-row">
+        <a class="square fill" href="img/twintalky_komplet.jpg" target="_blank"><img src="img/twintalky_komplet.jpg" alt="Zestaw TwinTalky + Opaski" loading="lazy"></a>
+        <a class="wide" href="img/twintalky_warsztat_4.jpg" target="_blank"><img src="img/twintalky_warsztat_4.jpg" alt="Ćwiczenie TwinTalky w grupie 4 osób (ilustracja wygenerowana przez AI)" loading="lazy"></a>
+      </div>
     </div>
   </div>
 

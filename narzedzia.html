@@ -541,7 +541,7 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
         <p><b>Cel:</b> precyzyjny opis i sprawdzanie wspólnego rozumienia. <b>Grupa:</b> 6–30 osób, ok. 15–20 min + omówienie.</p>
         <ol>
           <li>Rozdaj uczestnikom po jednym żetonie. Nie wolno go pokazywać ani przekazywać – można tylko rozmawiać.</li>
-          <li>Uczestnicy szukają bliźniaka, porównując swoje opisy z opisami zasłyszanymi od innych.</li>
+          <li>Uczestnicy szukają bliźniaka, omawiając to, co czują poprzez dotykanie trzymanego elementu, i porównując swoje opisy z opisami zasłyszanymi od innych.</li>
           <li>Pary zgłaszają dopasowanie.</li>
           <li>Po wszystkich zgłoszeniach uczestnicy odsłaniają żetony i sprawdzają trafienia.</li>
         </ol>
@@ -689,8 +689,9 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
       // Pokaż wybrany opis
       document.getElementById(toolId).classList.add('active');
       
-      // Dodaj aktywną klasę do klikniętego linka
-      event.target.parentElement.classList.add('active');
+      // Podświetl pozycję menu odpowiadającą produktowi
+      const menuLink = document.querySelector('.tools-list a[href="#' + toolId + '"]');
+      if (menuLink) menuLink.parentElement.classList.add('active');
       
       // Zaktualizuj nazwę produktu w formularzu
       document.getElementById('product-name').textContent = productName;
@@ -703,6 +704,19 @@ Znajdziesz tu więc adaptację stworzonej przez twórcę „burzy mózgów” Al
       
       return false;
     }
+
+    // Bezpośredni link do produktu, np. heuristica.pl/narzedzia#twintalky
+    function showToolFromHash() {
+      const toolId = decodeURIComponent(location.hash.slice(1));
+      const desc = toolId && document.getElementById(toolId);
+      if (!desc || !desc.classList.contains('tool-desc')) return;
+      const menuLink = document.querySelector('.tools-list a[href="#' + toolId + '"]');
+      const match = menuLink && (menuLink.getAttribute('onclick') || '').match(/showTool\('[^']+',\s*'([^']+)'\)/);
+      showTool(toolId, match ? match[1] : desc.querySelector('h2').textContent);
+      desc.scrollIntoView({ block: 'start' });
+    }
+    window.addEventListener('DOMContentLoaded', showToolFromHash);
+    window.addEventListener('hashchange', showToolFromHash);
   </script>
   </div>
 

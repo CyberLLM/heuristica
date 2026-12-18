@@ -32,7 +32,7 @@ footer span{color:#ffcf77}
 }
 @media(prefers-reduced-motion:reduce){section{animation:none}}
 </style>
-<canvas aria-label="Z książki z literami ABC wyłania się ośnieżone miasteczko ze szkołą i wieżą zegarową. Obok stoją renifer i bałwan." role="img"></canvas>
+<canvas aria-label="Z książki wyłania się ośnieżone miasteczko ze szkołą i wieżą zegarową. Obok stoją renifer i bałwan." role="img"></canvas>
 <main>
 <section id="intro"><small>✦ &nbsp; Dla Moniki &nbsp; ✦</small>
 <button id="power">Otwórz książkę &nbsp; ✦</button></section>
@@ -203,13 +203,6 @@ function scene(){
  const opened=progress(0,1.8),spine=Math.round(-27*(1-opened));
  const cover='#a12042',paper='#fff2ca';
  r(spine-2,7,60,3,'#7ba1cf');
- function abc(x,y,scale){
-  [[14,17,31,17,17],[30,17,30,17,30],[15,16,16,16,15]].forEach((glyph,k)=>{
-   glyph.forEach((line,j)=>{
-    for(let i=0;i<5;i++)if(line&(16>>i))r(x+(k*6+i)*scale,y+j*scale,scale,scale,gold);
-   });
-  });
- }
  // Grzbiet i rozkładane strony
  function page(x,y,w){
   r(x,y-2,w,38,ink);r(x,y,w,34,cover);r(x,y,w,31,'#d09958');
@@ -232,7 +225,7 @@ function scene(){
    if(i>6&&i<48&&i%8!==0)for(let j=0;j<4;j++)r(x,y+6+j*5,1,1,'#d1ac76');
   }
  }
- if(opened<.02){abc(spine+13,-19,2);star(spine+30,-24,2,gold)}
+ if(opened<.02){star(spine+30,-14,8,gold);star(spine+17,-14,2,gold);star(spine+43,-14,2,gold)}
  if(opened>.9){
   r(-1,-27,3,33,'#c58250');r(32,-10,5,20,red);r(34,8,1,2,ice);
  }
@@ -258,7 +251,7 @@ function scene(){
     }
    }
    if(school){
-    r(x-11,y+2,23,9,ink);abc(x-8,y+4,1);
+    star(x,y+7,3,gold);
     for(let j=-4;j<=4;j++){
      const a=Math.round(Math.sqrt(16-j*j));
      r(x-a,y-7+j,2*a+1,1,snow);

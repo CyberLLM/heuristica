@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Renifery na zasilaniu • Dla Pani Zuzanny</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071536;color:#fff9eb;font-family:system-ui,sans-serif;overflow:hidden;text-align:center}
+main,svg,canvas{position:absolute;inset:0;width:100%;height:100%}
+canvas{pointer-events:none}
+section{position:absolute;top:31%;left:50%;width:100%;transform:translate(-50%,-50%);transition:opacity .55s,translate .6s}
+h1{font-size:min(6.4vw,10vh);line-height:1.04;letter-spacing:-.052em;margin:0 0 4.7vh;font-weight:800;text-shadow:0 4px 0 #07153955}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:#ffda87;font-size:min(4vh,36px);line-height:1;margin-bottom:2.5vh}
+.ornament:before,.ornament:after{content:"";width:85px;height:1px;background:linear-gradient(90deg,transparent,#ffd479)}
+.ornament:after{transform:rotate(180deg)}
+button{cursor:pointer;font:700 clamp(16px,min(2vw,3vh),24px) system-ui;color:#122147;border:none;background:#ffcf61;border-radius:60px;padding:.82em 1.55em;box-shadow:0 4px #d98a33,0 0 35px #ffbd4338;transition:transform .2s,background .2s;touch-action:manipulation}
+button:hover{background:#ffdf89;transform:translateY(-3px)}
+button:active{transform:translateY(3px)}
+button svg{position:static;width:1em;height:1.18em;vertical-align:-.23em;margin-left:.28em}
+#letter{top:32%;font-size:min(3vw,4.35vh);line-height:1.32;letter-spacing:-.024em;text-shadow:0 2px 6px #102454}
+h2{font-size:1.42em;margin:0 0 .28em;color:#ffda87;letter-spacing:-.04em}
+p{margin:0 auto;text-wrap:balance}
+footer{margin-top:1.1em;font-size:.73em;font-weight:650}
+footer span{font-weight:400;color:#ffe1a3}
+#again{position:absolute;bottom:3%;left:50%;translate:-50%;font-size:clamp(13px,2vh,17px);background:#ffffffb0;box-shadow:none;padding:.55em 1em;color:#22436c}
+[aria-hidden=true]:is(section,button){opacity:0;pointer-events:none;translate:0 -10px;visibility:hidden}
+#bubble{position:absolute;transform:translate(-50%,-100%);background:ivory;color:#122147;font-weight:700;font-size:clamp(15px,2vw,26px);padding:.6em 1em;border-radius:1em;box-shadow:0 5px 16px #132f5950;white-space:nowrap;pointer-events:none}
+#bubble:after{content:"";position:absolute;bottom:-10px;left:var(--tip);border:6px solid transparent;border-top:12px solid ivory;border-bottom:0}
+.deer{outline:none}
+.deer[tabindex="0"]{cursor:pointer}
+.deer:focus-visible rect{stroke:#ffa936;stroke-width:4}
+.idle .zzz{animation:nap 3s infinite ease-in-out}
+@keyframes nap{50%{transform:translate(4px,-10px);opacity:.45}}
+@media(max-aspect-ratio:1/1){
+h1{font-size:min(12vw,8.5vh);margin-bottom:4vh}
+h1 span{display:block}
+#letter{font-size:min(5.8vw,3.8vh);padding:0 5%;top:31%}
+#letter br.break{display:none}
+section{top:32%}
+button{font-size:min(5vw,3.3vh)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sound{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;padding:0;background:#081939a6;color:#ffda87;box-shadow:inset 0 0 0 1px #ffda8766}
+#sound svg{display:block;width:22px;height:22px;margin:auto}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#sound[aria-pressed=false]{color:white}
+</style>
+<main>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" aria-label="Zimowa noc, Mikołaj i trzy renifery">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081430"/><stop offset=".44" stop-color="#163971"/><stop offset=".75" stop-color="#588cc1"/><stop offset="1" stop-color="#ffceae"/></linearGradient>
+<linearGradient id="ice" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d0e6fc"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffdc78" stop-opacity=".85"/><stop offset="1" stop-color="#ffcd64" stop-opacity="0"/></radialGradient>
+<radialGradient id="red"><stop stop-color="#ff3427"/><stop offset="1" stop-color="#ff3427" stop-opacity="0"/></radialGradient>
+<path id="spark" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12"/>
+<path id="fir" d="M0 -100L-17 -59L-10 -61L-24 -32L-15 -35L-30 -5Q0 3 30 -5L15 -35L24 -32L10 -61L17 -59Z"/>
+<g id="cottage">
+<path fill="#713f43" d="M-65 0V-57L-21 -94H35L73 -56V0"/>
+<path fill="#ad5941" d="M-9 0V-55L32 -94L73 -55V0"/>
+<path fill="#51374a" d="M-50 -72V-108H-33V-72M22 0V-34H42V0"/>
+<path fill="#29426b" d="M-80 -52L-36 -100H32L-9 -52Z"/>
+<path fill="none" stroke="#f4fbff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M-52 -108H-31M-80 -56L-38 -100H32L81 -52M32 -100L-13 -52H-78"/>
+<path fill="#adcbee" d="M-71 -62L-37 -94H18L-12 -62Z"/>
+<circle cx="32" cy="-56" r="10" fill="#ffdb7c"/>
+<path fill="#ffdb7c" d="M-54 -38H-25V-13H-54ZM49 -37H65V-13H49ZM-2 -37H14V-13H-2Z"/>
+<path stroke="#88453a" stroke-width="3" d="M-39 -38V-13M-54 -26H-25M49 -26H65M-2 -26H14"/>
+<circle cx="-40" cy="-26" r="42" fill="url(#glow)" opacity=".55"/>
+<path d="M-42 -117C-74 -146 -17 -148 -56 -176Q-4 -153 -42 -117" fill="#fff" opacity=".23"/>
+</g>
+</defs>
+<g id="land"></g>
+<g id="shade" fill="#82acda" opacity=".48"></g>
+<g id="team" class="idle">
+<g id="sleigh">
+<path fill="none" stroke="#b86926" stroke-width="8" d="M50 -32L38 -5M166 -37L178 -5"/>
+<path fill="none" stroke="#f8b745" stroke-width="7" stroke-linecap="round" d="M12 -4H195Q248 -4 237 -37C230 -53 208 -42 218 -31"/>
+<path fill="#aa2931" d="M28 -52Q-5 -105 60 -135L42 -166L72 -154L91 -170L84 -137Q136 -116 116 -53"/>
+<path stroke="#ffce66" stroke-width="7" d="M58 -136L85 -141"/>
+<g transform="rotate(-13 50 -100)"><path fill="#15796e" d="M9 -128H77V-68H9Z"/><path stroke="#ffcc58" stroke-width="10" d="M41 -128V-68M7 -117H79"/></g>
+<path fill="#df3435" d="M78 -61Q79 -142 134 -139Q175 -134 174 -58"/>
+<path fill="#fcfcf5" d="M107 -154Q92 -113 139 -89Q169 -98 178 -147"/>
+<ellipse cx="145" cy="-157" rx="33" ry="29" fill="#ffbc93"/>
+<path fill="#ee3840" d="M172 -176Q143 -235 81 -176Q114 -189 108 -164Z"/>
+<circle fill="white" cx="81" cy="-176" r="11"/>
+<path stroke="#fff9ee" stroke-width="17" stroke-linecap="round" d="M107 -166Q141 -181 171 -174"/>
+<circle cx="159" cy="-158" r="3.7" fill="#292439"/>
+<circle cx="174" cy="-149" r="8" fill="#f5896c"/>
+<path fill="white" d="M108 -159Q121 -130 149 -142Q161 -148 167 -141Q177 -134 186 -137Q184 -122 172 -124Q163 -95 134 -99Q95 -112 108 -159"/>
+<path stroke="#711f35" stroke-width="5" fill="none" d="M158 -128q7 6 12 0"/>
+<path stroke="#f1473b" stroke-width="27" stroke-linecap="round" d="M117 -102Q143 -76 180 -101"/>
+<path stroke="ivory" stroke-width="12" d="M164 -106L170 -83"/>
+<ellipse cx="184" cy="-102" rx="17" ry="13" fill="#11504e"/>
+<path fill="#ae2036" d="M9 -95Q65 -111 95 -75Q130 -41 226 -83L199 -27H61Q29 -29 9 -95"/>
+<path fill="#ed3937" d="M14 -92Q64 -105 94 -73Q125 -43 221 -76L199 -43Q48 -13 14 -92"/>
+<path stroke="#ffcd66" stroke-width="8" stroke-linecap="round" fill="none" d="M7 -91Q50 -114 95 -76T223 -82M60 -27H198"/>
+<use href="#spark" transform="translate(62 -72) scale(1.35)" fill="#ffdf88"/>
+</g>
+<g id="reins"></g>
+<g id="animals"></g>
+</g>
+</svg>
+<canvas id="flakes" aria-hidden="true"></canvas>
+<section id="intro">
+<div class="ornament" aria-hidden="true">✦</div>
+<h1>Renifery <span>na zasilaniu</span></h1>
+<button id="power" aria-label="Włącz zasilanie ⚡">Włącz zasilanie<svg viewBox="0 0 20 24" aria-hidden="true"><path fill="currentColor" d="M12 0 1 14h8l-2 10L19 9h-8l3-9Z"/></svg></button>
+</section>
+<section id="letter" aria-hidden="true" aria-live="polite">
+<h2>Pani Zuzanno,</h2>
+<p>życzę spokojnych i pogodnych Świąt, <br class="break">oraz jak najwięcej pozytywnej energii na 2027.</p>
+<footer>Marek Staniszewski,<br><span>Heuristica</span></footer>
+</section>
+<button id="again" aria-hidden="true">↻ &nbsp;Jeszcze raz</button>
+<div id="bubble" hidden role="status">Wesołych Świąt</div>
+</main>
+<button id="sound" aria-label="Muzyka" aria-pressed="true" title="Wycisz muzykę">
+<svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+<path d="M1 8h4V6h2V4h3v14H7v-2H5v-2H1z"/>
+<path class="on" d="M12 8h2v6h-2zM16 5h2v3h-2zM18 8h2v6h-2zM16 14h2v3h-2z"/>
+<path class="off" d="M13 8l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/>
+</svg></button>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>';
+const dot=(x,y,r,c,a=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+a+'"/>';
+const use=(id,x,y,s,c)=>group(x,y,s,'<use href="#'+id+'" fill="'+c+'"/>');
+const positions=[250,464,678];
+$('animals').innerHTML=positions.map((x,i)=>group(x,0,1,`
+<g class="deer" role="button" aria-label="Renifer ${i+1}" fill="${['#bb683b','#955234','#cd7740'][i]}">
+<rect x="0" y="-209" width="207" height="210" rx="30" fill="transparent"/>
+${rep(4,j=>group([51,117,32,99][j],-57,1,`<g class="leg" fill="${j<2?'#773f33':'inherit'}"><path d="M-10 -10H12L4 53H-6Z"/><path fill="#382939" d="M-6 44H5L11 56H-8Z"/></g>`))}
+<path fill="#fff0cb" d="M30 -88Q-8 -123 6 -83Q14 -71 30 -73"/>
+<path d="M17 -70Q14 -103 53 -103H96Q116 -104 119 -146L149 -136Q149 -31 98 -39H52Q17 -39 17 -70"/>
+<path fill="#ffe4ba" d="M145 -130Q157 -60 113 -42Q126 -69 121 -97Z"/>
+<g fill="#ffcf88"><circle cx="42" cy="-88" r="4"/><circle cx="55" cy="-80" r="3"/><circle cx="65" cy="-91" r="3"/></g>
+<path stroke="#c52032" stroke-width="12" d="M110 -111L147 -94"/>
+<circle cx="137" cy="-87" r="9" fill="#ffbf3f"/><circle cx="139" cy="-83" r="2" fill="#704032"/>
+<g class="head">
+<g stroke="#ffcc88" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M130 -155Q98 -188 111 -209M109 -186Q83 -185 84 -204M120 -169Q90 -162 77 -181M145 -161Q133 -189 152 -207M141 -187Q131 -188 130 -204M143 -178Q165 -177 169 -195"/>
+</g>
+<g class="ear"><path d="M125 -149Q94 -175 77 -155Q97 -127 125 -139"/><path fill="#f8ab89" d="M117 -145Q100 -156 87 -153Q101 -140 117 -145"/></g>
+<path d="M109 -140Q112 -172 144 -170Q165 -170 170 -148L197 -143Q207 -101 158 -104Q107 -104 109 -140"/>
+<path fill="#ffe5bf" d="M143 -123Q148 -144 188 -145L199 -140Q201 -104 161 -104Q148 -104 143 -123"/>
+<path fill="none" stroke="#4d2931" stroke-width="3" stroke-linecap="round" d="M160 -119q6 8 15 3"/>
+<ellipse cx="129" cy="-125" rx="8" ry="4" fill="#f69273"/>
+<g class="eye"><ellipse cx="147" cy="-144" rx="8" ry="11" fill="ivory"/><ellipse cx="150" cy="-143" rx="5" ry="8" fill="#262036"/><circle cx="152" cy="-147" r="2" fill="white"/></g>
+<path class="lid" d="M138 -143q8 9 17 0" stroke="#352132" stroke-width="4" fill="none" stroke-linecap="round"/>
+${i===2?'<circle id="halo" cx="194" cy="-141" r="54" fill="url(#red)"/>':''}
+<ellipse class="nose" cx="193" cy="-141" rx="13" ry="11" fill="#36283a"/><ellipse cx="197" cy="-145" rx="4" ry="2.4" fill="white" opacity=".75"/>
+</g>
+<g class="zzz" fill="#f8f6dd" font-weight="700" font-size="21"><text x="179" y="-176">z</text><text x="195" y="-198" font-size="26">Z</text></g>
+</g>`)).join('');
+let w,h,s,base,bulbs,particles,seed=42;
+const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+const ctx=$('flakes').getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const deer=[...document.querySelectorAll('.deer')].map((el,i)=>{
+ const find=c=>el.querySelector('.'+c);
+ return {el,head:find('head'),ear:find('ear'),eye:find('eye'),lid:find('lid'),zz:find('zzz'),legs:el.querySelectorAll('.leg')};
+});
+function tree(){
+ let body='<path fill="#573442" d="M-10 0V-64H10V0Z"/>';
+ for(let i=4;i>=0;i--){
+ let a=35+i*14,y=-220+i*38;
+ body+=`<path fill="${i%2?'#0c515c':'#10616a'}" d="M0 ${y-32} Q${a*.45} ${y+15} ${a} ${y+46} Q0 ${y+66} ${-a} ${y+46}Q${-a*.45} ${y+15} 0 ${y-32}"/>
+ <path fill="#def4ff" d="M0 ${y-32} Q${a*.5} ${y+14} ${a} ${y+46}q-11 8 -20 -6Q0 ${y+12} ${20-a} ${y+40}q-10 13 -20 6Q${-a*.5} ${y+14} 0 ${y-32}"/>`;
+ }
+ for(let i=4;i>=0;i--){
+ let a=15+i*12,y=-211+i*38;
+ body+=`<path fill="none" stroke="#142f43" stroke-width="2" d="M${-a} ${y}q${a} 30 ${a*2} 0"/>`;
+ body+=rep(3+i,j=>{let t=j/(2+i);return group((2*t-1)*a,y+60*t*(1-t),1,dot(0,0,4.7,'#b6824d')+'<g class="bulb">'+dot(0,0,21,'url(#glow)')+dot(0,0,5,'#fff2a1')+'</g>')});
+ }
+ return body+group(0,-252,1,'<g class="bulb">'+dot(0,0,54,'url(#glow)')+'</g><path fill="#ffd46a" d="M0 -21L6 -7L21 -6L10 4L13 19L0 11L-13 19L-10 4L-21 -6L-6 -7Z"/>');
+}
+function layout(){
+ trail=[];w=innerWidth;h=innerHeight;seed=75;
+ const tall=w<=h,u=Math.min(w,h),m=u*.047,tx=w*(tall?.84:.886);
+ base=h*(tall?.82:.835);s=Math.min(w*(tall?.95:.724)/900,h*.307/220);
+ $('flakes').width=w;$('flakes').height=h;
+ particles=Array.from({length:Math.min(165,w*h/6500+50)},()=>[rand()*w,rand()*h,rand()*1.8+.6,rand()*24+10]);
+ let bg='<rect width="100%" height="100%" fill="url(#sky)"/>';
+ bg+=rep(Math.round(w*h/5300),i=>{
+ let x=rand()*w,y=rand()*h*.69;
+ if(x>w*.2&&x<w*.8&&y<h*.52&&y>h*.1)return '';
+ return i%7?dot(x,y,rand()*1.5+.45,'#fffae7',rand()*.65+.3):use('spark',x,y,rand()*.62+.24,i%3?'#ffe3a2':'#fff');
+ });
+ bg+=group(w*.848,h*.123,m,dot(0,0,3,'url(#glow)',.22)+'<path fill="#ffecb3" d="M.36 -.94A1 1 0 1 0 .99 .15A.84 .84 0 0 1 .36 -.94"/>');
+ for(let k=0;k<3;k++){
+ const curve=x=>h*(.605+k*.068+.045*Math.sin(x/w*5.7+2.3*k-.8));
+ let d='M0 '+h;
+ for(let x=0;x<w+10;x+=9)d+='L'+x+' '+curve(x);
+ bg+='<path d="'+d+'V'+h+'Z" fill="'+['#789fd0','#a2c6e8','#d3e9ff'][k]+'"/>';
+ bg+=rep(95,i=>{let x=rand()*w;return use('fir',x,curve(x)+3,(.015+rand()*.065)*u/100,['#5681b5','#6896c4','#9bbfe1'][k])});
+ }
+ const house=u*.00092;
+ bg+=use('cottage',w*(tall?.179:.141),h*.656,house,'none');
+ bg+=`<path d="M0 ${h*.69}Q${w*.3} ${h*.61} ${w*.63} ${h*.745}T${w} ${h*.682}V${h}H0Z" fill="#c6def7"/>`;
+ for(let side of [0,1])bg+=rep(6,i=>use('fir',side?w-i*u*.044:i*u*.04,h*(.728+rand()*.037),u*(.0032-i*.00039)*(.75+rand()*.4),i%2?'#245586':'#193d68'));
+ bg+=group(tx,h*(tall?.732:.79),Math.min(w*.00156,h*(tall?.00119:.00181)),tree());
+ bg+=`<path d="M0 ${h*.748}Q${w*.23} ${h*.714} ${w*.56} ${h*.766}T${w} ${h*.736}V${h}H0Z" fill="url(#ice)"/>
+ <path d="M0 ${h*.91}Q${w*.32} ${h*.84} ${w*.6} ${h*.95}T${w} ${h*.88}V${h}H0Z" fill="#bbd8f6"/>
+ <path d="M0 ${h*.91}Q${w*.26} ${h*1.03} ${w*.61} ${h*.939}T${w} ${h*.9}V${h}H0Z" fill="#eff8ff"/>`;
+ bg+=rep(33,i=>use('spark',rand()*w,h*(.85+rand()*.15),.17+rand()*.34,'white'));
+ $('land').innerHTML=bg;bulbs=[...document.querySelectorAll('.bulb')];
+ $('shade').innerHTML=rep(4,i=>'<ellipse cx="'+(i?positions[i-1]+80:118)+'" rx="'+(i?90:126)+'" ry="9"/>');
+ $('shade').setAttribute('transform',`translate(${w/2-450*s} ${base}) scale(${s})`);
+ $('bubble').hidden=true;
+ draw(time);
+}
+let trail=[],lastSpark=0,time=0,start=null,done=false,hideTimer;
+const clamp=t=>Math.min(1,Math.max(0,t)),move=(el,v)=>el.setAttribute('transform',v);
+function draw(t){
+ let x=w/2,y=base,z=s,a=0,flight=t>3.8&&t<16;
+ if(t>3.8&&t<7){
+ let p=(t-3.8)/3.2;
+ x+=(w*.53+460*s)*p*p;y-=h*.46*p*p;a=-23*Math.sin(p*2.15);
+ }else if(t>=7&&t<13){
+ let p=(t-7)/6;
+ z=Math.min(w/1330,h/1900);x=-470*z+p*(w+940*z);
+ y=h*(.41-.19*Math.sin(Math.PI*p)+.045*Math.sin(4*Math.PI*p));
+ a=-12*Math.cos(Math.PI*p)+9*Math.cos(4*Math.PI*p);
+ }else if(t>=13&&t<16){
+ let p=((16-t)/3)**2;
+ x-=(w*.53+470*s)*p;y-=h*.34*p;a=16*Math.sin(Math.PI*Math.sqrt(p));
+ }
+ if(flight && t-lastSpark>.034){
+ const angle=a*Math.PI/180;
+ trail.push([x-z*(435*Math.cos(angle)-40*Math.sin(angle)),y-z*(435*Math.sin(angle)+40*Math.cos(angle)),t,3+rand()*6,rand()*42-21]);
+ lastSpark=t;
+ }
+ move($('team'),`translate(${x} ${y}) rotate(${a}) scale(${z}) translate(-450 0)`);
+ $('shade').style.opacity=.48*(1-clamp((base-y)/(s*100)));
+ $('halo').style.opacity=t>1.55?.84+.16*Math.sin(t*7):0;
+ deer[2].el.querySelector('.nose').setAttribute('fill',t>1.55?'#ff2424':'#36283a');
+ bulbs.forEach((b,i)=>b.style.opacity=clamp((t-1.72-i*.077)*12));
+ let path='M190 -99';
+ deer.forEach(({el,head,ear,eye,lid,zz,legs},i)=>{
+ let r=t-.23-(2-i)*.37,awake=r>0,phase=t*10+i*1.3;
+ let hop=flight?-Math.abs(Math.sin(phase))*14*Math.min(1,(t-3.8)*3,(16-t)*3):0;
+ move(el,'translate(0 '+hop+')');
+ path+='q106 57 '+(positions[i]+134-(i?positions[i-1]+134:190))+' '+(hop-(i?deer[i-1].hop:0));deer[i].hop=hop;
+ move(head,'rotate('+(awake?(r<1.6?-8*Math.sin(r*6)*Math.exp(-r):0):12)+' 121 -122)');
+ move(ear,'rotate('+(awake&&r<2?22*Math.sin(r*14):0)+' 116 -145)');
+ const open=awake&&!(r>.35&&r<.51||r>.76&&r<.88);
+ eye.style.opacity=+open;lid.style.opacity=+!open;zz.style.opacity=+!awake;
+ legs.forEach((leg,j)=>move(leg,'rotate('+(flight?Math.sin(phase+j*2)*43:0)+')'));
+ });
+ $('reins').innerHTML='<path fill="none" stroke="#703645" stroke-width="4" d="'+path+'"/>';
+}
+function show(id,on){$(id).setAttribute('aria-hidden',String(!on));$(id).inert=!on}
+// Dwa takty pobudki i refren „Jingle Bells”. Akord na wejście życzeń.
+let audio,volume,track,musicOn=true;
+const sound=$('sound');
+const AudioEngine=window.AudioContext||window.webkitAudioContext;
+sound.hidden=!AudioEngine;
+sound.onclick=()=>{
+ musicOn=!musicOn;
+ sound.setAttribute('aria-pressed',String(musicOn));
+ sound.title=musicOn?'Wycisz muzykę':'Włącz muzykę';
+ if(volume)volume.gain.setTargetAtTime(musicOn?1:0,audio.currentTime,.012);
+};
+function playMusic(){
+ if(!AudioEngine)return;
+ if(!audio){
+  audio=new AudioEngine();
+  volume=audio.createGain();
+  volume.gain.value=musicOn?1:0;
+  volume.connect(audio.destination);
+ }
+ audio.resume().catch(()=>{sound.hidden=true});
+ if(track){
+  const old=track;
+  old.gain.setTargetAtTime(0,audio.currentTime,.008);
+  setTimeout(()=>old.disconnect(),80);
+ }
+ track=audio.createGain();
+ const filter=audio.createBiquadFilter();
+ filter.frequency.value=2900;
+ track.connect(filter).connect(volume);
+ const beat=19.5/40,zero=audio.currentTime+.025;
+ function note(step,pitch,length,level=.052,wave='square'){
+  const t=zero+step*beat,end=t+length*beat;
+  const osc=audio.createOscillator(),env=audio.createGain();
+  osc.type=wave;
+  osc.frequency.value=440*2**((pitch-69)/12);
+  env.gain.setValueAtTime(0,t);
+  env.gain.linearRampToValueAtTime(level,t+.007);
+  env.gain.exponentialRampToValueAtTime(level*.38,end-.025);
+  env.gain.linearRampToValueAtTime(0,end);
+  osc.connect(env).connect(track);
+  osc.start(t);osc.stop(end);
+ }
+ [60,64,67,72,67,71,74,79].forEach((p,i)=>note(i,p,.42,.036));
+ const melody=[
+  [76,76,76,0],[76,76,76,0],[76,79,72,74],[76,0,0,0],
+  [77,77,77,77],[77,76,76,76],[79,79,77,74],[72,0,0,0]
+ ];
+ const bass=[[48,55],[48,55],[48,55],[48,52],[53,48],[48,52],[43,50],[48,55]];
+ melody.forEach((bar,i)=>{
+  const at=8+i*4;
+  bar.forEach((p,j)=>{
+   if(p)note(at+j,p,bar[j+1]===0?(j===0?2.45:1.45):.7);
+  });
+  bass[i].forEach((p,j)=>{
+   note(at+2*j,p,1.18,.098,'triangle');
+   note(at+2*j+1,p+12,.35,.042,'triangle');
+  });
+ });
+ [60,64,67,72].forEach((p,i)=>note(40+i*.15,p,1.32,.028));
+}
+function play(){
+ try{playMusic()}catch{sound.hidden=true}
+ if(reduced)requestAnimationFrame(frame);
+ clearTimeout(hideTimer);$('bubble').hidden=true;done=false;trail=[];lastSpark=0;start=performance.now();
+ show('intro',false);show('again',false);show('letter',false);
+ $('team').classList.remove('idle');
+ deer.forEach(d=>d.el.removeAttribute('tabindex'));
+}
+function frame(now){
+ if(start!==null){
+ time=reduced?17:Math.min(17,(now-start)/1200);
+ draw(time);
+ if(time>=16.25&&!done){
+ done=true;show('letter',true);show('again',true);
+ deer.forEach(d=>d.el.setAttribute('tabindex','0'));
+ }
+ if(time>=17)start=null;
+ }
+ ctx.clearRect(0,0,w,h);
+ trail=trail.filter(p=>time-p[2]<.94);
+ for(const [x,y,born,size,drift] of trail){
+ const age=(time-born)/.94,r=size*(1-age);
+ ctx.save();ctx.translate(x-22*age,y+drift*age+22*age*age);ctx.rotate(age*2);
+ ctx.fillStyle='rgba(255,221,126,'+(1-age)+')';
+ ctx.beginPath();for(let j=0;j<8;j++){const v=j%2?r*.24:r;ctx.lineTo(v*Math.cos(j*Math.PI/4),v*Math.sin(j*Math.PI/4))}
+ ctx.fill();ctx.restore();
+ }
+ for(const [x,y,r,v] of particles){
+ const t=reduced?0:now/1000;
+ ctx.fillStyle='rgba(255,255,255,'+(.17+r*.17)+')';
+ ctx.beginPath();ctx.arc((x+12*Math.sin(t*.56+y)+w)%w,(y+t*v)%h,r,0,7);ctx.fill();
+ }
+ if(!reduced)requestAnimationFrame(frame);
+}
+deer.forEach(({el},i)=>{
+ function greet(){
+ if(!done)return;
+ const b=$('bubble'),cx=w/2+(positions[i]+140-450)*s;
+ b.hidden=false;const half=b.offsetWidth/2,left=Math.max(half+7,Math.min(w-half-7,cx));
+ b.style.left=left+'px';b.style.top=(base-217*s-12)+'px';b.style.setProperty('--tip',(half+cx-left-6)+'px');
+ clearTimeout(hideTimer);hideTimer=setTimeout(()=>b.hidden=true,2700);
+ }
+ el.onclick=greet;el.onkeydown=e=>{if(['Enter',' '].includes(e.key))greet()};
+});
+$('power').onclick=play;$('again').onclick=play;
+layout();window.addEventListener('resize',layout);requestAnimationFrame(frame);
+</script>
+</html>

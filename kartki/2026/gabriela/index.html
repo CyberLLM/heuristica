@@ -313,7 +313,7 @@ function scene(){
  ctx.globalAlpha=1;
 }
 function frame(now){
- t=still?0:now/1000;age=start===null?0:still?8:(now-start)/1000;
+ t=still?0:now/1000;age=start===null?0:(now-start)/1500;
  if(age>=6.8&&$('letter').hidden){$('letter').hidden=$('again').hidden=false}
  scene();
 }
@@ -325,6 +325,6 @@ function play(){
 $('power').onclick=$('again').onclick=play;
 window.addEventListener('resize',()=>{resize();frame(performance.now())});
 resize();frame(performance.now());
-if(!still)setInterval(()=>{if(!document.hidden)frame(performance.now())},50);
+setInterval(()=>{if(!document.hidden&&(!still||(start!==null&&age<6.8)))frame(performance.now())},50);
 </script>
 </html>

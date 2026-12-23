@@ -43,7 +43,7 @@ footer{margin-top:.7em;font-size:.86em}
 }
 @media(prefers-reduced-motion:reduce){section{animation:none}}
 </style>
-<canvas aria-label="Powiadomienia zamieniają się w śnieg. W domkach zapalają się światła, a między bałwanem i reniferem rozbłyska choinka. Gra „Cicha noc”." role="img"></canvas>
+<canvas aria-label="Powiadomienia płynnie zamieniają się w śnieg. W domkach zapalają się światła, a między bałwanem i reniferem rozbłyska choinka. Gra autorska świąteczna melodia." role="img"></canvas>
 <main>
 <section id="intro"><small>Dla Czytelników<br>newslettera Heuristica</small>
 <button id="power">WYŁĄCZ szum &nbsp; ✦</button></section>
@@ -92,7 +92,7 @@ function playMusic(){
  const filter=audio.createBiquadFilter();
  filter.frequency.value=2900;
  track.connect(filter).connect(volume);
- const beat=0.33,zero=audio.currentTime+.025;
+ const beat=0.34,zero=audio.currentTime+.025;
  function note(step,pitch,length,level=.052,wave='square'){
   const t=zero+step*beat,end=t+length*beat;
   const osc=audio.createOscillator(),env=audio.createGain();
@@ -107,25 +107,39 @@ function playMusic(){
   osc.connect(env).connect(track);
   osc.start(t);osc.stop(step>=66?end+1.6:end);
  }
- // Cicha noc – pełna zwrotka w metrum 6/8.
- const phrase=[[67,1.5],[69,.5],[67,1],[64,3]];
- const middle=[[69,2],[69,1],[72,1.5],[71,.5],[69,1],...phrase];
- const tune=[...phrase,...phrase,[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],
-  ...middle,...middle,[74,2],[74,1],[77,1.5],[74,.5],[71,1],[72,3],[76,3],
-  [72,1.5],[67,.5],[64,1],[67,1.5],[65,.5],[62,1],[60,6]];
+ // Autorski motyw „Śnieg zamiast szumu” – 12 taktów po 6 uderzeń.
+ const tune=[
+  [64,1],[67,1],[69,1],[67,1],[64,2],
+  [62,1],[64,1],[67,2],[72,2],
+  [71,1],[69,1],[67,1],[64,1],[62,2],
+  [64,2],[67,1],[69,1],[67,2],
+  [64,1],[67,1],[72,1],[71,1],[69,2],
+  [67,1],[69,1],[72,2],[76,2],
+  [74,1],[72,1],[71,1],[69,1],[67,2],
+  [69,2],[67,1],[64,1],[62,2],
+  [64,1],[67,1],[69,1],[72,1],[71,2],
+  [69,1],[67,1],[64,2],[67,2],
+  [72,1],[71,1],[69,1],[67,1],[64,2],
+  [62,1],[64,1],[67,1],[62,1],[60,2]
+ ];
  let step=0;
  for(const [pitch,duration] of tune){
   note(step,pitch,duration-.09,.038,'square');
   note(step,pitch+12,duration-.06,.032,'triangle');
   step+=duration;
  }
- const bridge=[[41,48,57],[41,53,60],[48,55,60],[48,55,64]];
- const chords=[[48,55,60],[48,55,64],[48,55,60],[48,55,64],
-               [43,50,59],[43,53,62],[48,55,64],[48,55,60],
-               ...bridge,...bridge,[43,50,59],[43,53,62],[48,55,60],[48,55,64],
-               [43,52,60],[43,53,59],[48,55,64]];
- chords.forEach((chord,i)=>chord.forEach((pitch,j)=>
-  note(i*3+j,pitch,(i===22?6:2.9)-j,j===0?.085:.047,'triangle')));
+ const chords=[
+  [48,55,60],[43,50,59],[45,52,60],[48,55,60],
+  [45,52,60],[41,48,57],[43,50,59],[48,55,60],
+  [41,48,57],[43,50,59],[48,55,60],[48,55,60]
+ ];
+ chords.forEach((chord,i)=>{
+  note(i*6,chord[0],5.8,i===11?.07:.075,'triangle');
+  for(const beatOffset of [0,3]){
+   note(i*6+beatOffset,chord[1],2.65,.029,'triangle');
+   note(i*6+beatOffset,chord[2],2.65,.024,'triangle');
+  }
+ });
 }
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -291,7 +305,7 @@ function notices(){
   if(q===1)return;
   y+=Math.round(1.5*Math.sin(t*2+i));
   const color=['#3363ba','#8b4085','#0d798b'][i%3];
-  ctx.globalAlpha=1-Math.min(1,q*2);
+  ctx.globalAlpha=1-q;
   r(x-28,y-10,57,23,ink);r(x-30,y-8,61,19,ink);
   r(x-27,y-9,55,19,color);r(x-29,y-7,59,15,color);
   icons[i%3].forEach((row,j)=>[...row].forEach((p,k)=>{
@@ -300,7 +314,7 @@ function notices(){
   r(x-3,y-4,22,3,snow);r(x-3,y+3,14+i%3*3,2,ice);
   r(x+19,y-14,12,12,'#ef3545');r(x+24,y-12,2,5,snow);r(x+24,y-6,2,2,snow);
   if(q>0)for(let k=0;k<34;k++){
-   ctx.globalAlpha=Math.sin(Math.PI*q);
+   ctx.globalAlpha=Math.sin(Math.PI*q)*.85;
    r(x+(k*17%57)-28+Math.sin(k+q*5)*q*12,y+(k*11%19)-9+q*q*(22+k%8*4),2,2,snow);
   }
   ctx.globalAlpha=1;
@@ -319,6 +333,12 @@ function play(){
 $('power').onclick=$('again').onclick=play;
 window.addEventListener('resize',()=>{resize();frame(performance.now())});
 resize();frame(performance.now());
-if(!still)setInterval(()=>{if(!document.hidden)frame(performance.now())},50);
+if(!still){
+ const animate=now=>{
+  if(!document.hidden)frame(now);
+  requestAnimationFrame(animate);
+ };
+ requestAnimationFrame(animate);
+}
 </script>
 </html>

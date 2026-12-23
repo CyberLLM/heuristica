@@ -330,7 +330,7 @@ function notices(){
  });
 }
 function frame(now){
- t=still?0:now/1000;age=start===null?0:still?8:(now-start)/1000;
+ t=still?0:now/1000;age=start===null?0:(now-start)/1000;
  if(age>=5.2&&$('letter').hidden){$('letter').hidden=$('again').hidden=false}
  scene();notices();
 }
@@ -342,12 +342,10 @@ function play(){
 $('power').onclick=$('again').onclick=play;
 window.addEventListener('resize',()=>{resize();frame(performance.now())});
 resize();frame(performance.now());
-if(!still){
- const animate=now=>{
-  if(!document.hidden)frame(now);
-  requestAnimationFrame(animate);
- };
+const animate=now=>{
+ if(!document.hidden)frame(now);
  requestAnimationFrame(animate);
-}
+};
+requestAnimationFrame(animate);
 </script>
 </html>

@@ -43,7 +43,7 @@ footer{margin-top:.7em;font-size:.86em}
 }
 @media(prefers-reduced-motion:reduce){section{animation:none}}
 </style>
-<canvas aria-label="Powiadomienia płynnie zamieniają się w śnieg. W domkach zapalają się światła, a między bałwanem i reniferem rozbłyska choinka. Gra autorska świąteczna melodia." role="img"></canvas>
+<canvas aria-label="Powiadomienia płynnie zamieniają się w śnieg. W domkach zapalają się światła, renifer kiwa głową, bałwanek macha ręką, a między nimi rozbłyska choinka. Gra autorska świąteczna melodia." role="img"></canvas>
 <main>
 <section id="intro"><small>Dla Czytelniczek i Czytelników<br>newslettera Heuristica</small>
 <button id="power">WYŁĄCZ szum &nbsp; ✦</button></section>
@@ -182,10 +182,13 @@ function pine(x,y,h,lit=false){
  }
 }
 function reindeer(){
- const bob=age>0&&Math.sin(t*3)>.45?1:0;
+ const motion=still?0:ease(.15,1);
+ const bob=Math.round(motion*Math.sin(t*3.2)*2);
  const bright=age>0&&(still||Math.cos(t*4)>.15);
  const fur='#c96832',shade='#79352b',cream='#ffe1a3';
  r(72,6,32,2,'#7199ca');
+ ctx.save();
+ ctx.translate(Math.round(motion*Math.sin(t*1.6)*2),0);
  for(const x of [80,85,94,99]){
   r(x,-4,3,11,ink);r(x,-4,2,9,x%2?fur:shade);r(x-1,5,4,2,ink);
  }
@@ -211,6 +214,7 @@ function reindeer(){
  else{r(74,y+2,4,4,ink);r(75,y+2,1,1,snow)}
  r(64,y+5,6,5,ink);r(65,y+5,4,4,bright?red:'#df1b33');r(66,y+5,2,1,snow);
  if(bright)star(63,y+4,2,gold);
+ ctx.restore();
 }
 function scene(){
  seed=34;
@@ -271,11 +275,13 @@ function scene(){
  reindeer();
  // Bałwan
  const x=-79;
+ const motion=still?0:ease(.15,1);
  r(x-13,5,27,3,'#759bcc');
  for(const side of [-1,1]){
-  const wave=side===1&&age>0?Math.round(Math.sin(t*5)*3):0;
-  for(let i=0;i<10;i++)r(x+side*(7+i),-5-i*(.8+wave/10),2,2,'#633731');
-  r(x+side*14,-15-wave,2,6,'#633731');
+  const lift=side===1?motion*(6+5*Math.sin(t*2.9)):0;
+  for(let i=0;i<13;i++)r(x+side*(7+i),-5-i*(.65+lift/13),2,2,'#633731');
+  r(x+side*19,-13-lift,2,6,'#633731');
+  if(side===1){r(x+19,-15-lift,4,4,red);r(x+20,-15-lift,2,1,snow)}
  }
  function ball(y,n){
   for(let j=-n;j<=n;j++){
@@ -285,14 +291,18 @@ function scene(){
    if(j<n-1)r(x-a,y+j,2*a-1,1,snow);
   }
  }
- ball(-4,10);ball(-19,7);
+ ball(-4,10);
  for(const y of [-7,-3,1])r(x,y,2,2,ink);
  r(x-8,-14,17,4,'#c12740');r(x-7,-14,15,2,red);
  r(x-6,-12,4,9,red);r(x-6,-6,4,1,snow);
+ ctx.save();
+ ctx.translate(Math.round(motion*Math.sin(t*2.4)),0);
+ ball(-19,7);
  for(const i of [-2,4])r(x+i,-21,2,2,ink);
  r(x+1,-18,8,2,'#f77c23');r(x+2,-18,5,1,'#ffb739');
  r(x-7,-29,14,5,'#c12740');r(x-5,-32,10,5,red);
  r(x-8,-26,17,3,'#ec3644');r(x-2,-35,5,4,snow);
+ ctx.restore();
  for(let i=0;i<W*.53;i++){
   let x=rand()*W-X+Math.sin(i+t)*3,y=(rand()*H+t*(5+rand()*9))%H-Y;
   ctx.globalAlpha=.32+rand()*.65;r(x,y,1,1,snow);

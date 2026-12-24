@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dla Pawełka, Iwony, Filipka i Tymona</title>
+<title>Życzenia świąteczne Pawłowi, Iwonie, Filipowi i Tymonowi</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#081332;color:#fff4d8;text-align:center;font-family:system-ui,sans-serif}
@@ -34,10 +34,10 @@ footer span{color:#ffcf77}
 </style>
 <canvas aria-label="Bałwan i renifer przy śnieżnej kuli, a w tle londyńska wieża zegarowa. Po potrząśnięciu śnieg wiruje wokół domku i choinki, w oknach zapala się światło i rozbrzmiewa „Jingle Bells”." role="img"></canvas>
 <main>
-<section id="intro"><small>✦ &nbsp; Dla Pawełka, Iwony, Filipka i Tymona &nbsp; ✦</small>
+<section id="intro"><small>✦ &nbsp; Pawłowi, Iwonie, Filipowi i Tymonowi &nbsp; ✦</small>
 <button id="power">Potrząśnij kulą &nbsp; ✦</button></section>
 <section id="letter" hidden aria-live="polite">
-<h2>Pawełku, Iwono,<br>Filipku i Tymonie,</h2>
+<h2>Pawle, Iwono,<br>Filipie i Tymonie,</h2>
 <p>Pogodnych i Spokojnych Świąt, pełnych rodzinnego ciepła, oraz wielu wspólnych powodów do radości w 2027 roku!</p>
 <footer>życzą <span>Marek i Dorotka</span></footer>
 </section>
@@ -150,7 +150,7 @@ function pine(x,y,h,lit=false){
  if(lit)star(x,y-h,4,age>4.85?gold:snow);
 }
 function reindeer(){
- const bob=age>0&&Math.sin(t*3)>.45?1:0;
+ const bob=age>0?Math.round(Math.sin(t*(still?2:4))*(still?1:2)):0;
  const bright=age>0&&(still||Math.cos(t*4)>.15);
  const fur='#c96832',shade='#79352b',cream='#ffe1a3';
  r(72,6,32,2,'#7199ca');
@@ -274,7 +274,7 @@ function scene(){
  const drift=still?0:Math.min(1,age*1.6)*Math.exp(-age*.31);
  for(let i=0;i<95;i++){
   const speed=4+rand()*8;
-  const f=(rand()*64+t*speed)%64;
+  const f=(rand()*64+(still?0:t*speed))%64;
   const y=-89+f;
   const x=rand()*76-38+drift*21*Math.sin(age*3+f*.08+i);
   if(x*x+(y+50)**2<39**2){
@@ -294,7 +294,7 @@ function scene(){
  const x=-79;
  r(x-13,5,27,3,'#759bcc');
  for(const side of [-1,1]){
-  const wave=side===1&&age>0?Math.round(Math.sin(t*5)*3):0;
+  const wave=side===1&&age>0?Math.round(Math.sin(t*(still?2:5))*(still?2:5)):0;
   for(let i=0;i<10;i++)r(x+side*(7+i),-5-i*(.8+wave/10),2,2,'#633731');
   r(x+side*14,-15-wave,2,6,'#633731');
  }
@@ -315,13 +315,13 @@ function scene(){
  r(x-7,-29,14,5,'#c12740');r(x-5,-32,10,5,red);
  r(x-8,-26,17,3,'#ec3644');r(x-2,-35,5,4,snow);
  for(let i=0;i<W*.53;i++){
-  let x=rand()*W-X+Math.sin(i+t)*3,y=(rand()*H+t*(5+rand()*9))%H-Y;
+  let x=rand()*W-X+Math.sin(i+(still?0:t))*3,y=(rand()*H+(still?0:t*(5+rand()*9)))%H-Y;
   ctx.globalAlpha=.32+rand()*.65;r(x,y,1,1,snow);
  }
  ctx.globalAlpha=1;
 }
 function frame(now){
- t=still?0:now/1000;age=start===null?0:still?8:(now-start)/1000;
+ t=now/1000;age=start===null?0:(now-start)/1000;
  if(age>=6.8&&$('letter').hidden){$('letter').hidden=$('again').hidden=false}
  scene();
 }
@@ -333,7 +333,7 @@ function play(){
 $('power').onclick=$('again').onclick=play;
 window.addEventListener('resize',()=>{resize();frame(performance.now())});
 resize();frame(performance.now());
-if(!still)setInterval(()=>{if(!document.hidden)frame(performance.now())},50);
+setInterval(()=>{if(!document.hidden)frame(performance.now())},50);
 </script>
 </html>
 
